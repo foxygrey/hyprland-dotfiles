@@ -1,0 +1,120 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    font: "JetBrainsMono Nerd Font 10";
+    display-drun: "Apps";
+    display-run: "Run";
+    display-window: "Windows";
+    drun-display-format: "{name}";
+    hover-select: false;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+    matching: "fuzzy";
+    sort: true;
+}
+
+* {
+    bg: #171717;
+    surface: #242424;
+    surface-hover: #303030;
+    border: #383838;
+    fg: #eeeeee;
+    muted: #b0b0b0;
+    selected: #454545;
+
+    background-color: @bg;
+    text-color: @fg;
+}
+
+window {
+    width: 620px;
+    border: 1px;
+    border-color: @border;
+    border-radius: 12px;
+    padding: 14px;
+    background-color: @bg;
+}
+
+mainbox {
+    background-color: @bg;
+    spacing: 10px;
+    children: [ inputbar, message, listview ];
+}
+
+inputbar {
+    background-color: @surface;
+    border: 1px;
+    border-color: @border;
+    border-radius: 9px;
+    padding: 9px 12px;
+    spacing: 8px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @muted;
+    background-color: transparent;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @fg;
+    placeholder: "Search...";
+    placeholder-color: @muted;
+}
+
+message {
+    background-color: transparent;
+    text-color: @muted;
+    padding: 2px 4px;
+}
+
+listview {
+    background-color: transparent;
+    lines: 8;
+    columns: 1;
+    spacing: 3px;
+    fixed-height: false;
+    scrollbar: false;
+}
+
+element {
+    background-color: transparent;
+    text-color: @fg;
+    border-radius: 7px;
+    padding: 7px 9px;
+    spacing: 9px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element alternate.normal {
+    background-color: #1d1d1d;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @selected;
+    text-color: #ffffff;
+}
+
+element-icon {
+    size: 20px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+scrollbar {
+    background-color: transparent;
+    handle-color: @border;
+    border: 0;
+    width: 4px;
+}

@@ -1,0 +1,148 @@
+
+  {
+    "output": "eDP-1",
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "margin-top": 5,
+    "margin-left": 8,
+    "margin-right": 8,
+    "spacing": 3,
+    "modules-left": [
+      "hyprland/workspaces",
+      "custom/workspace-apps"
+    ],
+    "modules-center": [
+      "clock"
+    ],
+    "modules-right": [
+      "group/system"
+    ],
+    "hyprland/workspaces": {
+      "all-outputs": true,
+      "disable-scroll": false,
+      "format": "{id}",
+      "persistent-workspaces": {
+        "*": 5
+      }
+    },
+    "custom/workspace-apps": {
+      "exec": "$HOME/.config/waybar/workspace-apps.py",
+      "return-type": "json",
+      "max-length": 32,
+      "restart-interval": 2,
+      "tooltip": true
+    },
+    "clock": {
+      "format": "{:%a %d %b | %H:%M}",
+      "tooltip-format": "{:%A, %d %B %Y}",
+      "interval": 60,
+    
+    "on-click": "swaync-client -t",
+    "on-click-right": "swaync-client -t"},
+    "group/system": {
+      "orientation": "horizontal",
+      "modules": [
+        "custom/network-speed",
+        "custom/network-button",
+        "bluetooth",
+        "cpu",
+        "memory",
+        "hyprland/language",
+        "pulseaudio",
+        "battery",
+        "tray"
+      ]
+    },
+    "custom/network-button": {
+      "exec": "/home/radin/.config/waybar/network-button.sh",
+      "return-type": "json",
+      "on-click": "/home/radin/.config/waybar/quick-settings.sh",
+      "restart-interval": 0
+    },
+    "custom/network-speed": {
+          "exec": "$HOME/.config/waybar/network-speed.py",
+	    "return-type": "json",
+      "restart-interval": 2,
+      "tooltip": true,
+      "on-click": "/home/radin/.config/waybar/quick-settings.sh"
+    },
+    "bluetooth": {
+      "format": "BT {status}",
+      "format-disabled": "BT OFF",
+      "format-off": "BT OFF",
+      "format-on": "BT ON",
+      "format-connected": "BT {num_connections}",
+      "format-no-controller": "",
+      "tooltip": true,
+      "tooltip-format": "{controller_alias}\n{num_connections} connected",
+      "on-click": "/home/radin/.config/waybar/quick-settings.sh"
+    },
+    "cpu": {
+      "format": "CPU {usage}%",
+      "interval": 3,
+      "states": {
+        "warning": 70,
+        "critical": 90
+      },
+      "on-click": "/home/radin/.config/waybar/quick-settings.sh"
+    },
+    "memory": {
+      "format": "RAM {percentage}%",
+      "interval": 5,
+      "states": {
+        "warning": 75,
+        "critical": 90
+      },
+      "on-click": "/home/radin/.config/waybar/quick-settings.sh"
+    },
+    "hyprland/language": {
+    "format": "{}",
+    "format-en": "EN",
+    "format-fa": "FA",
+    "keyboard-name": "at-translated-set-2-keyboard",
+    "on-click": "/home/radin/.config/waybar/quick-settings.sh"
+  },
+    "pulseaudio": {
+      "format": "VOL {volume}%",
+      "format-muted": "MUTE",
+      "on-click": "/home/radin/.config/waybar/quick-settings.sh",
+      "scroll-step": 5
+    },
+    "battery": {
+      "states": {
+        "warning": 30,
+        "critical": 15
+      },
+      "format": "BAT {capacity}%",
+      "format-charging": "BAT {capacity}% +",
+      "format-plugged": "BAT {capacity}% AC",
+      "format-full": "BAT 100%",
+      "interval": 10,
+      "on-click": "/home/radin/.config/waybar/quick-settings.sh"
+    },
+    "tray": {
+      "spacing": 4
+    }
+  },
+  {
+    "output": "HDMI-A-1",
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "spacing": 2,
+    "modules-left": [
+      "hyprland/workspaces"
+    ],
+    "modules-center": [],
+    "modules-right": [],
+    "hyprland/workspaces": {
+      "all-outputs": false,
+      "disable-scroll": false,
+      "format": "{id}",
+      "persistent-workspaces": {
+        "*": 5
+      }
+    }
+  }
+]

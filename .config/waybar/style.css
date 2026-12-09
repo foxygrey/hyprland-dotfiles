@@ -1,0 +1,181 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 12px;
+    font-weight: normal;
+    min-height: 0;
+    border: none;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: rgba(23, 23, 23, 0.96);
+    color: #eeeeee;
+    border: 1px solid #383838;
+    border-radius: 10px;
+}
+
+tooltip {
+    background: #242424;
+    color: #eeeeee;
+    border: 1px solid #444444;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+tooltip label {
+    color: #eeeeee;
+}
+
+#workspaces {
+    background: #242424;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    margin: 2px;
+    padding: 0 3px;
+}
+
+#workspaces button {
+    background: transparent;
+    color: #b0b0b0;
+    border-radius: 6px;
+    padding: 0 7px;
+    margin: 2px 1px;
+}
+
+#workspaces button.active {
+    background: #555555;
+    color: #ffffff;
+}
+
+#workspaces button:hover,
+#taskbar button:hover {
+    background: #383838;
+    color: #ffffff;
+}
+
+#workspaces button.urgent {
+    background: #8f4545;
+    color: #ffffff;
+}
+
+#taskbar {
+    background: #242424;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    margin: 2px;
+    padding: 0 2px;
+}
+
+#taskbar button {
+    background: transparent;
+    color: #eeeeee;
+    border-radius: 6px;
+    padding: 0 5px;
+    margin: 1px;
+}
+
+#taskbar button.active {
+    background: #555555;
+}
+
+#window,
+#clock {
+    background: #242424;
+    color: #eeeeee;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    padding: 0 8px;
+    margin: 2px;
+}
+
+#window {
+    border-color: transparent;
+    background: transparent;
+}
+
+/* One unified status box */
+#system {
+    background: #242424;
+    color: #eeeeee;
+    border: 1px solid #383838;
+    border-radius: 9px;
+    margin: 2px;
+    padding: 0 6px;
+}
+
+#system #network,
+#system #custom-network-speed,
+#system #bluetooth,
+#system #cpu,
+#system #memory,
+#system #language,
+#system #pulseaudio,
+#system #battery,
+#system #tray {
+    background: transparent;
+    color: #eeeeee;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0 4px;
+}
+
+#system #network {
+    color: #d8d8d8;
+}
+
+#system #network.disconnected {
+    color: #e08080;
+}
+
+#system #custom-network-speed {
+    font-family: monospace;
+    font-size: 11px;
+    min-width: 190px;
+    color: #d8d8d8;
+}
+
+#system #bluetooth {
+    color: #d8d8d8;
+}
+
+#system #cpu {
+    border-left: 1px solid #383838;
+    padding-left: 9px;
+    margin-left: 5px;
+}
+
+#system #cpu.warning,
+#system #memory.warning,
+#system #battery.warning {
+    color: #e8c77a;
+}
+
+#system #cpu.critical,
+#system #memory.critical,
+#system #battery.critical:not(.charging) {
+    color: #f08080;
+}
+
+#system #pulseaudio.muted {
+    color: #999999;
+}
+
+#system #battery.charging,
+#system #battery.plugged {
+    color: #a8c7a0;
+}
+
+#system #tray {
+    padding-left: 5px;
+}
+
+#system #tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#system #tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
