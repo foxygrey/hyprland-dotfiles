@@ -20,9 +20,9 @@ for dir in hypr waybar alacritty rofi swaync; do
     fi
 
     cp -a "$SRC/.config/$dir" "$HOME/.config/"
-    echo "Restored: $dir"
+    echo "Installed: $dir"
 done
 
 echo "Backup: $BACKUP"
-echo "Restore completed."
+echo "Installation completed."
 echo "Review monitor, network and PAM settings before locking or reloading."
