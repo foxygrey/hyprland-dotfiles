@@ -55,9 +55,9 @@
       ]
     },
     "custom/network-button": {
-      "exec": "/home/radin/.config/waybar/network-button.sh",
+      "exec": "$HOME/.config/waybar/network-button.sh",
       "return-type": "json",
-      "on-click": "/home/radin/.config/waybar/quick-settings.sh",
+      "on-click": "$HOME/.config/waybar/quick-settings.sh",
       "restart-interval": 0
     },
     "custom/network-speed": {
@@ -65,7 +65,7 @@
 	    "return-type": "json",
       "restart-interval": 2,
       "tooltip": true,
-      "on-click": "/home/radin/.config/waybar/quick-settings.sh"
+      "on-click": "$HOME/.config/waybar/quick-settings.sh"
     },
     "bluetooth": {
       "format": "BT {status}",
@@ -76,7 +76,7 @@
       "format-no-controller": "",
       "tooltip": true,
       "tooltip-format": "{controller_alias}\n{num_connections} connected",
-      "on-click": "/home/radin/.config/waybar/quick-settings.sh"
+      "on-click": "$HOME/.config/waybar/quick-settings.sh"
     },
     "cpu": {
       "format": "CPU {usage}%",
@@ -85,7 +85,7 @@
         "warning": 70,
         "critical": 90
       },
-      "on-click": "/home/radin/.config/waybar/quick-settings.sh"
+      "on-click": "$HOME/.config/waybar/quick-settings.sh"
     },
     "memory": {
       "format": "RAM {percentage}%",
@@ -94,19 +94,19 @@
         "warning": 75,
         "critical": 90
       },
-      "on-click": "/home/radin/.config/waybar/quick-settings.sh"
+      "on-click": "$HOME/.config/waybar/quick-settings.sh"
     },
     "hyprland/language": {
     "format": "{}",
     "format-en": "EN",
     "format-fa": "FA",
     "keyboard-name": "at-translated-set-2-keyboard",
-    "on-click": "/home/radin/.config/waybar/quick-settings.sh"
+    "on-click": "$HOME/.config/waybar/quick-settings.sh"
   },
     "pulseaudio": {
       "format": "VOL {volume}%",
       "format-muted": "MUTE",
-      "on-click": "/home/radin/.config/waybar/quick-settings.sh",
+      "on-click": "$HOME/.config/waybar/quick-settings.sh",
       "scroll-step": 5
     },
     "battery": {
@@ -119,7 +119,7 @@
       "format-plugged": "BAT {capacity}% AC",
       "format-full": "BAT 100%",
       "interval": 10,
-      "on-click": "/home/radin/.config/waybar/quick-settings.sh"
+      "on-click": "$HOME/.config/waybar/quick-settings.sh"
     },
     "tray": {
       "spacing": 4

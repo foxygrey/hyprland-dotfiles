@@ -16,3 +16,4 @@
 *secrets*
 __pycache__/
 .cache/
+*.fancy-v*
