@@ -5,6 +5,11 @@ set -euo pipefail
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP="$HOME/dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 
+if [[ ! -f /etc/pam.d/hyprlock-password ]]; then
+    echo "Missing custom PAM module. Review system/pam/ first."
+    exit 1
+fi
+
 mkdir -p "$BACKUP" "$HOME/.config"
 
 for dir in hypr waybar alacritty rofi swaync; do

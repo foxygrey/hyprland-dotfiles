@@ -1,18 +1,21 @@
 #!/bin/bash
 
-wifi=$(LC_ALL=C nmcli -t --escape no \
-    -f ACTIVE,SSID,SIGNAL \
-    device wifi list ifname wlp2s0 --rescan no 2>/dev/null |
-    grep '^yes:' | head -n1)
+export LC_ALL=C
 
-if [[ -n "$wifi" ]]; then
-    wifi="${wifi#yes:}"
-    ssid="${wifi%:*}"
-    signal="${wifi##*:}"
+iface=$(nmcli -t --escape no -f DEVICE,TYPE,STATE device status |
+    awk -F: '$2=="wifi" && $3=="connected"{print $1; exit}')
 
-    printf 'WiFi %s %s%%\n' "$ssid" "$signal"
-elif [[ "$(nmcli -g GENERAL.STATE device show wlp2s0)" == 100* ]]; then
-    echo "WiFi Connected"
+if [[ -n "$iface" ]]; then
+    wifi=$(nmcli -t --escape no -f ACTIVE,SSID,SIGNAL \
+        device wifi list ifname "$iface" --rescan no |
+        grep '^yes:' | head -n1)
+
+    if [[ -n "$wifi" ]]; then
+        wifi="${wifi#yes:}"
+        printf 'WiFi %s %s%%\n' "${wifi%:*}" "${wifi##*:}"
+    else
+        echo "WiFi Connected"
+    fi
 else
     echo "WiFi Disconnected"
 fi
